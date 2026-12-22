@@ -14,7 +14,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px;box-shadow:0 0 0 2px var(--on-mark)}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
 
-header{position:absolute;z-index:3;top:12px;left:0;right:var(--side);display:flex;justify-content:center;gap:8px;pointer-events:none}
+header{position:absolute;z-index:3;top:12px;left:94px;right:calc(var(--side) + 60px);display:flex;justify-content:center;gap:8px;pointer-events:none}
 header>*{pointer-events:auto}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 .seg,.hist{display:flex;background:var(--panel);border-radius:13px;padding:4px}
@@ -93,7 +93,7 @@ aside #here{color:var(--ink);font-weight:600;font-size:15px;min-height:1.45em}
 
 #more,aside .x,.bar{display:none}
 
-@media(max-width:1000px){:root{--side:304px}aside{width:280px}claude-people,claude-comment{display:none}}
+@media(max-width:1000px){:root{--side:304px}aside{width:280px}.seg button{padding:0 9px;gap:5px;font-size:14px}.hist button{width:38px}#strip{gap:2px 12px}#strip label{gap:7px}#cut{width:80px}claude-people,claude-comment{display:none}}
 @media(max-width:820px){
   :root{--side:0px}
   header{top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;gap:6px}.seg{flex:1;max-width:340px}.seg button{flex:auto;padding:0 7px;font-size:14px;gap:5px}.hist button{width:38px}claude-share{display:none}
