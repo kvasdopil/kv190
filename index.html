@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Редактор квартиры №190</title>
+<meta name="claude:search" content="Трёхмерный редактор планировки трёхкомнатной квартиры: можно двигать стены и двери, вводить размеры и площади комнат, рисовать новые стены, менять отделку, шторы, мебель и картины. Есть объёмный вид, план сверху и прогулка от первого лица. Белая модель с чёрными срезами стен на голубом фоне, жёлтое выделение. Похоже на планировщик квартиры, 3D floor plan editor, room planner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <h1>Редактор квартиры</h1>
+  <div class="seg" id="views" role="group" aria-label="Вид">
+    <button data-view="3d" data-icon="cube" aria-pressed="true">3D</button><button data-view="plan" data-icon="plan">План</button><button data-view="walk" data-icon="walk">Прогулка</button>
+  </div>
+  <div class="hist">
+    <button id="undo" data-icon="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)"></button>
+    <button id="redo" data-icon="redo" aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)"></button>
+  </div>
+  <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
+</header>
+<main>
+  <section id="stage" aria-label="Модель квартиры">
+    <canvas id="gl" tabindex="0" aria-label="Трёхмерная модель квартиры"></canvas>
+    <div id="labels"></div>
+    <div id="dims"></div>
+    <button id="grip" data-icon="move" hidden aria-label="Потяните, чтобы передвинуть"></button>
+    <nav id="tools" aria-label="Инструменты"></nav>
+    <div id="cam">
+      <button id="zin" data-icon="plus" aria-label="Приблизить"></button><button id="zout" data-icon="minus" aria-label="Отдалить"></button>
+      <button id="fit" data-icon="fit" aria-label="Показать всю квартиру" title="Показать всё"></button>
+    </div>
+    <div id="strip">
+      <label id="cutbox">Высота среза<input type="range" id="cut" min="0.3" max="2.7" step="0.1"></label>
+      <label class="chk" id="wallbox"><input type="checkbox" id="walls" checked>Стены</label>
+      <label class="chk"><input type="checkbox" id="furn" checked>Мебель</label>
+      <label class="chk" id="namebox"><input type="checkbox" id="names" checked>Подписи</label>
+    </div>
+    <button id="more" data-icon="tune" aria-label="Настройки планировки"></button>
+    <p id="tip" role="status"></p>
+    <p id="wait">Загружаю 3D-модель…</p>
+  </section>
+  <aside id="panel" aria-label="Свойства"></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
