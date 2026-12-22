@@ -177,20 +177,19 @@ export function createScene(canvas) {
   function resize() {
     W = canvas.clientWidth || 1; H = canvas.clientHeight || 1;
     renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); composer.setPixelRatio(ratio); composer.setSize(W, H);
-    persp.aspect = walk.aspect = W / H; persp.setViewOffset(W, H, inset / 2, W < 821 ? H * 0.09 : 0, W, H); // панель лежит справа, на телефоне снизу
-    walk.updateProjectionMatrix();
+    persp.aspect = walk.aspect = W / H; persp.updateProjectionMatrix(); walk.updateProjectionMatrix();
     fitOrtho(); invalidate();
     if (st) { draw(); api.onRender?.(); } // смена размера очищает холст, рисуем в том же кадре
   }
+  /** Ширина, в которую вписываем квартиру: центр камеры всегда в центре экрана, поэтому место под панель берём с обеих сторон. */
+  const room = () => (inset ? Math.max(W - 2 * inset, (W - inset) * 0.7) : W);
   function fitOrtho() {
-    // слева место под инструменты, справа под балкон, снизу под переключатели
-    const L = W < 821 ? 66 : 96, B = W < 821 ? 66 + H * 0.16 : 66, T = 72, R = inset, w = box[2] - box[0] + 2.7, h = box[3] - box[1] + 0.3, s = Math.max(w / (W - L - 8 - R), h / (H - B - T));
-    const ox = ((L - 8 - R) / 2) * s, oy = ((B - T) / 2) * s;
-    ortho.left = (-W * s) / 2 - ox; ortho.right = (W * s) / 2 - ox; ortho.top = (H * s) / 2 - oy; ortho.bottom = (-H * s) / 2 - oy; ortho.updateProjectionMatrix();
+    const w = box[2] - box[0] + 2.7, h = box[3] - box[1] + 0.3, s = Math.max(w / (room() - (inset ? 0 : 40)), h / (H - 144));
+    ortho.left = (-W * s) / 2; ortho.right = (W * s) / 2; ortho.top = (H * s) / 2; ortho.bottom = (-H * s) / 2; ortho.updateProjectionMatrix();
   }
   function home() {
     const cx = (box[0] + box[2]) / 2, cz = (box[1] + box[3]) / 2, r = Math.hypot(box[2] - box[0], box[3] - box[1]) / 2 + 0.3;
-    const vf = (persp.fov * Math.PI) / 360, hf = Math.atan(Math.tan(vf) * ((W - inset) / H)), d = r / Math.sin(Math.min(vf, hf)) * ((W - inset) / H < 1 ? 0.86 : 0.97);
+    const vf = (persp.fov * Math.PI) / 360, hf = Math.atan(Math.tan(vf) * (room() / H)), d = r / Math.sin(Math.min(vf, hf)) * (room() / H < 1 ? 0.86 : 0.97);
     const dir = new THREE.Vector3(-0.42, 1.12, 0.72).normalize();
     c3.target.set(cx, 0.4, cz); persp.position.copy(c3.target).addScaledVector(dir, d); c3.update();
     ortho.zoom = 1; fitOrtho(); ortho.position.set(cx + 0.1, 30, cz); c2.target.set(cx + 0.1, 0, cz); ortho.up.set(0, 0, -1); c2.update();
